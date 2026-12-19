@@ -1,0 +1,346 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Sharp bounds for Uğurlu’s component-count question on vertex deletion},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Vertex deletion and objective transfer; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PC}{\mathrm{PC}}
+\newcommand{\NC}{\mathrm{NC}}
+\newcommand{\LCC}{\mathrm{LCC}}
+\title{Sharp bounds for U\u{g}urlu's component-count question\\ on vertex deletion}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the component-count part of U\u{g}urlu's “main open question”
+(arXiv:2609.34394v1, \S9, p.~17) by separating hubs from balanced cuts
+on trees and forcing a cut across parallel paths in graphs of bounded degree.
+For each fixed budget $b\ge2$, all four transfers involving component count
+can vanish on the same trees. Yet a single attack on any tree can retain
+at least half of all three optimal damages, a sharp uniform guarantee.
+For maximum degree at most $\Delta\ge3$, the sharp simultaneous guarantee
+and both sharp transfers into component count equal $1/[b(\Delta-1)]$.
+Both reverse transfers can vanish even on subcubic trees.
+\end{abstract}
+
+\section{Which objectives transfer?}
+
+Deleting vertices to create many components can leave almost all survivors
+together. Conversely, how few components can an attack leave if it
+minimizes the number of connected pairs or the largest component?
+We show that on bounded-degree graphs either optimum can force just two
+components even when another attack creates $1+b(\Delta-1)$.
+
+Let $G$ be a finite simple connected graph of order $n>b$. For an attack
+$S$ of exactly $b$ vertices let $c_1\ge\cdots\ge c_m>0$ be the component
+sizes of the induced graph $G-S$. Write $N=n-b$ and $Q=\sum_i\binom{c_i}{2}$.
+Critical Node Cut asks for a bound on $Q$ with at most a given number of
+deletions \cite[\S1]{kmv}. Here we compare exact optimizers of three damages
+as in \cite[Definitions 1 and 2, p.~3]{u}:
+\[
+  d_{\PC}=\binom n2-Q,\qquad d_{\LCC}=n-c_1,\qquad d_{\NC}=m-1.
+\]
+For an objective $u$ write $M_u$ for its maximum damage and
+$\mathrm{Top}_u$ for all maximizing attacks. If $M_w>0$, the optimistic
+ratio $\tau^+_{u\to w}$ is the maximum of $d_w(S)/M_w$ over
+$S\in\mathrm{Top}_u$. The pessimistic ratio $\tau^-_{u\to w}$ is the
+minimum. The survivor convention replaces $n$ by $N$ in the damages
+\cite[Remark 4]{u}. This subtracts constants and preserves the optimizer sets.
+
+U\u{g}urlu's apex construction \cite[Lemma 28 and Proposition 29(b), pp.~15--16]{u}
+gives zero infima on unrestricted connected graphs. Its universal vertices
+have unbounded degree as $n$ grows. Ventresca, Harrison and
+Ombuki-Berman \cite[Theorem~1, Case~1, pp.~8--10]{v} compare a pair
+optimum with a count--variance Pareto front on a 24-vertex example.
+The following answers the restricted-class
+question in \cite[\S9, first paragraph]{u} for the directions involving NC.
+
+\begin{theorem}\label{main}
+Fix $b\ge2$. Under either convention, with each ratio restricted to its
+positive-target domain, the following hold.
+\begin{enumerate}
+\item For every $\varepsilon>0$ there is one tree with all three maxima
+positive on which all four optimistic ratios between $\NC$ and
+$\{\PC,\LCC\}$ are below $\varepsilon$.
+\item For each integer $\Delta\ge3$, over connected graphs of maximum degree
+at most $\Delta$, for $u\in\{\PC,\LCC\}$,
+\[
+  \min_G\tau^\pm_{u\to\NC}=\frac{1}{b(\Delta-1)},\qquad
+  \inf_G\tau^\pm_{\NC\to u}=0 .
+\]
+One graph attains both minima for both tie rules. Subcubic trees suffice
+for both zero infima.
+\item Every connected graph of maximum degree at most two admits a common
+optimizer. All ordered optimistic ratios there equal one.
+\end{enumerate}
+\end{theorem}
+
+\section{Many small components or a balanced split}
+
+For fixed $N$, minimizing $Q$ is equivalent to minimizing
+$\sum_i c_i^2=2Q+N$. We will use both this sum and the largest part.
+
+\paragraph{Lower bound.}
+Deleting one vertex of current degree $d$ replaces its component by at
+most $d$ components, since each contains a former neighbor. Thus
+$M_{\NC}\le b(\Delta-1)$. If $M_{\NC}>0$, a disconnected remainder is
+feasible. It has both smaller $Q$ and smaller largest part than a connected
+remainder of the same order. Every PC or LCC optimizer therefore has
+$d_{\NC}\ge1$, giving the lower bound in Theorem~\ref{main}(2).
+
+\paragraph{A graph attaining the bound.}
+Knop, Melissinos and Vasilakis
+\cite[after Claim~6, pp.~7--8]{kmv} force one deletion per connecting
+path in a reduction for Critical Node Cut. Here repeated connections
+between rows ensure that such deletions leave exactly two parts.
+Take $b$ horizontal paths (rows), each with $4L+1$ vertices in successive
+columns. Leave the middle column free of vertical edges. On either side
+group the $2L$ columns into consecutive pairs, called blocks.
+In the first column of each block join rows $i$ and $i+1$ for every odd
+$i$ with $1\le i<b$, and in the second do so for every even such $i$.
+Each block is connected, since every consecutive pair of rows is joined
+and each row crosses the block. Each vertex has at most one vertical edge.
+
+At each end of every row attach a new center by one edge and give it
+$\Delta-1$ new leaves. This connected graph has maximum degree $\Delta$.
+Deleting the $b$ left centers leaves $b(\Delta-1)$ isolated leaves and a
+connected remainder, attaining the component bound. Deleting the middle
+column instead leaves two components of size
+$h=b(2L+\Delta)$ each. Choose $L$ so large that
+\[
+                 2b(2L-b)>\sqrt{2}\,h .
+\]
+Such an integer exists since $4>2\sqrt2$.
+
+Consider any attack. At least $2L-b$ blocks are untouched. If all
+untouched blocks lie in one surviving component, its order exceeds
+$\sqrt2\,h$. Hence $c_1>h$ and $\sum_i c_i^2>2h^2$. The middle-column
+attack has strictly better LCC and PC damage.
+
+Otherwise choose two untouched blocks in distinct components, one left
+of the other. In every row a vertex strictly between them must have been
+deleted, since that row supplies a path between the blocks. This uses all
+$b$ deletions. Every surviving row prefix meets the left block, and every
+suffix meets the right block. All end attachments are intact and belong
+to one of those two components. Hence there are exactly two components.
+This proves $d_{\NC}=1$ for every PC or LCC optimizer and establishes
+attainment even under optimistic ties.
+
+\section{One tree for all four directions}
+
+Choose integers $k\ge1$ and $q\ge2A$, where $A=b(k+2)$.
+Start with a path on $2b$ vertices numbered from $1$ to $2b$, and
+attach $k$ leaves to each even vertex, called a hub. This gives $A$
+vertices. Extend the path beyond the last hub by a tail of
+$T=(b+1)q+b-A$ new vertices. Now $n=(b+1)q+b$ and $N=(b+1)q$.
+
+Only the hubs have degree $k+2$. Deleting all of them leaves $b(k+1)$
+singletons and the intact tail. This achieves $M_{\NC}=b(k+1)$ by the
+degree bound, uniquely, since deleting even one nonhub contributes at
+most one to the increase in component count.
+
+For a balanced attack, keep the initial $A$ vertices and the first
+$q-A$ tail vertices, then repeat $b$ times the operation of deleting
+one vertex and keeping the next $q$. The resulting $b+1$ parts all have
+size $q$. Among attacks confined to the tail there are at most $b+1$
+parts, so their largest size is at least $q$ and their sum of squares
+is at least $N^2/(b+1)$. Equality in either bound requires exactly the
+balanced profile.
+
+Any other attack deletes at most $b-1$ tail vertices. Its surviving tail
+runs have total length at least $T-b=N-A$ and number at most $b$.
+They give a largest component of size at least $(N-A)/b>q$ and, by
+Cauchy--Schwarz, a component square sum of at least
+\[
+   \frac{(N-A)^2}{b}\ \ge\ \frac{(b+1/2)^2}{b}\,q^2
+       \ >\ (b+1)q^2 .
+\]
+Indeed each run lies within a component, and merging parts only increases
+their square sum. Thus every PC or LCC optimizer has $d_{\NC}=b$, giving
+ratio $1/(k+1)$ into NC.
+
+For the hub attack the inclusive LCC damage is $A$ and the inclusive PC
+damage is $\binom n2-\binom{n-A}2\le An$. These upper bounds also hold on
+the survivor scale. The balanced attack gives at least $bq$ and
+$\binom{b+1}2q^2$, respectively, already on that scale by counting
+vertices outside a largest part and pairs across distinct parts. Hence
+\[
+ \tau^+_{\NC\to\LCC}\le\frac{A}{bq},\qquad
+ \tau^+_{\NC\to\PC}\le\frac{An}{\binom{b+1}2q^2}.
+\]
+First choose $k$ large, then $q$ large for that $k$. This proves part~(1).
+Taking $k=1$ and letting $q$ grow proves the outgoing half of part~(2).
+
+\section{Paths and cycles}
+
+A longest path in a connected graph of maximum degree two spans the graph.
+Its internal vertices already have two neighbors and its ends cannot
+extend it. Only an edge joining the ends can be added. On a path at most
+$r=\min(N,b+1)$ positive runs survive, and on a cycle at most
+$r=\min(N,b)$ survive since each run follows a deletion.
+
+In either case take $r$ runs of lengths $\lfloor N/r\rfloor$ or
+$\lceil N/r\rceil$ summing to $N$. Separate successive runs by one deletion,
+including the closing gap on a cycle. Put any spare deletions at a path end
+or in one cyclic gap. This maximizes NC and minimizes the largest part by
+averaging. It also minimizes $Q$. Indeed, splitting a part $x+y$ into
+positive $x,y$ lowers $Q$ by $xy$, and moving one vertex from a part $x$
+to a part $y\le x-2$ lowers it by $x-y-1$. Thus among all partitions into
+at most $r$ parts a minimum must have $r$ balanced parts, as realized
+above. This proves part~(3), including $N=1$ whenever the target is positive.
+
+\section{One attack for several objectives}
+
+For a family $C$ with positive maxima put
+$q_C=\max_{|S|=b}\min_{u\in C}d_u(S)/M_u$
+as in \cite[Definition~24, p.~13]{u}. Take $C$ to contain $\NC$ and
+one or both of $\PC,\LCC$. The following addresses Remark~30 of
+\cite[p.~17]{u} under both conventions.
+
+\begin{corollary}
+For fixed $b\ge2$ and $\Delta\ge3$, the minimum of $q_C$ on connected
+graphs of maximum degree at most $\Delta$ is $1/[b(\Delta-1)]$.
+On trees $q_C\ge1/2$, with infimum $1/2$ at $b=2$.
+At maximum degree two $q_C=1$.
+\end{corollary}
+\begin{proof}
+Put $B=b(\Delta-1)$. An LCC optimizer retains at least $1/B$ of NC.
+It also retains at least half of PC. Indeed, for any profile with largest
+part $a$, the survivor PC damage is $(N^2-\sum c_i^2)/2$, between
+$N(N-a)/2$ and $N(N-a)$ since $a^2\le\sum c_i^2\le Na$.
+Maximizing $N-a$ gives the claim. Adding a nonnegative constant to a
+damage and its maximum preserves any lower fraction at most one.
+
+In Section~2 let $L$ grow with $b,\Delta$ fixed. An attack separating
+two intact blocks scores $1/B$ on NC. Every other attack leaves a
+component of size at least $2b(2L-b)=N-2b(\Delta+b)$.
+Thus its inclusive LCC damage is bounded independently of $L$, and
+its inclusive PC damage is at most $n$ times that bound. The middle cut
+gives at least $h$ and $h^2$, respectively, even on the survivor scale.
+For large enough $L$ both fractions are below $1/B$. This proves equality.
+
+For a tree $T$ let $e(S)$ count edges within $S$. Counting surviving
+vertices minus edges gives
+\[
+ m-1=\sum_{v\in S}(\deg_T v-1)-e(S).
+\]
+Restore one uniformly chosen vertex of an NC optimizer. Each summand
+survives with probability $(b-1)/b$ and each edge with probability
+$(b-2)/b$. Hence some restoration leaves NC damage at least
+$(b-1)M_{\NC}/b$. The forest now has $N+1$ vertices.
+Delete a centroid of its largest tree. To find one, move into a branch
+containing more than half the tree whenever possible. The reverse branch
+then has less than half, so this walk terminates. Each remaining component
+has size at most $\lfloor(N+1)/2\rfloor$, including the other trees.
+The component count cannot decrease unless all vertices were isolated,
+in which case the final count $N$ is maximal.
+
+Here $N\ge2$. The survivor LCC damage is at least $\lfloor N/2\rfloor$,
+half or more of the upper bound $N-1$. The survivor PC damage is at least
+$N\lfloor N/2\rfloor/2\ge\binom N2/2$. This proves the tree guarantee.
+For sharpness use Section~3 with $b=2$. Deleting both hubs gives vanishing
+size fractions as $q$ grows for fixed $k$. Any other attack scores at most
+$(k+2)/(2k+2)$ on NC. Letting $k$ grow proves the infimum.
+Section~4 gives the degree-two assertion.
+\end{proof}
+
+Consequently two attacks can be necessary even on trees at budget two
+to cover every objective at fraction $2/3$ in the sense of
+\cite[Remark~27, pp.~14--15]{u}. On these examples the hub and balanced
+attacks together attain all three maxima.
+
+\section{Growing budgets and component profiles}
+
+\begin{corollary}
+On trees with $b/n\to\rho\in(0,1)$ as $n\to\infty$, all four NC
+transfers stay bounded away from zero under either convention, for
+every tie. Both transfers between PC and LCC tend to one.
+\end{corollary}
+\begin{proof}
+Put $s=\lceil N/(b+1)\rceil$. Root the tree and repeatedly delete a
+deepest vertex whose current rooted subtree has more than $s$ vertices,
+setting aside its child subtrees. These have size at most $s$ and each
+step accounts for at least $s+1$ vertices including the deletion.
+Since $(b+1)(s+1)>n$, at most $b$ steps suffice. Extra deletions only
+shrink components.
+
+Thus every LCC optimizer has $c_1\le s$ and every PC optimizer has
+$\sum c_i^2\le Ns$. Either implies $m\ge N/s$, by summation or
+Cauchy--Schwarz. Hence both incoming fractions are at least
+$(N/s-1)/(N-1)$. Every NC optimizer also has $m\ge N/s$, so
+$N-c_1\ge N/s-1$. The PC estimate in Section~5 gives the same lower
+fraction on both outgoing transfers, since $M_{\PC}\le\binom N2$ on
+the survivor scale. Here $s$ stays bounded and $N$ grows.
+Finally a PC optimizer has $c_1\le\sqrt{Ns}$ and an LCC optimizer
+has $\sum c_i^2\le Ns$. The respective shortfalls from $N$ and
+$\binom N2$ therefore tend to zero as fractions. The inclusive bounds
+follow by adding the constant offsets.
+\end{proof}
+
+\begin{corollary}
+For real $p>1$ define $D_p=N^p-\sum_i c_i^p$. Between $D_p$ and
+survivor LCC, either transfer retains at least $\min(1,p-1)/p$ whenever
+defined. On paths and cycles the balanced attack of Section~4 maximizes
+all these damages simultaneously.
+\end{corollary}
+\begin{proof}
+With $x=c_1/N$, we have
+$1-x^{p-1}\le D_p/N^p\le1-x^p$, by bounding each
+$c_i^p$ above by $c_i c_1^{p-1}$ and retaining the largest term
+for the lower bound on the sum. The left side
+is at least $\min(1,p-1)(1-x)$ and the right side at most $p(1-x)$,
+by the tangent inequality at one or $x^{p-1}\le x$ for $p\ge2$.
+Comparing the two optimizers gives the stated fraction in either direction.
+Strict convexity gives the same splitting and balancing argument as for
+squares in Section~4.
+\end{proof}
+
+\paragraph{Scope.}
+Sharp fixed-budget PC versus LCC constants on general trees and graphs
+of degree bound at least three, and the regime breakpoints in
+\cite[\S9]{u}, are separate questions.
+
+For inclusive damages, the Lean theorem
+\href{https://github.com/the-omega-institute/trureturing/blob/caef4e441c62bd543a08029ec218c9421c764735/D5/S3/Combinatorics/Graph/VertexDeletion/Classification.lean}{\texttt{Ugurlu33528.result} in \texttt{Classification.lean}}
+proves simultaneous tree vanishing, the incoming degree bound, the
+two subcubic outgoing infima and the degree-two common optimum and
+optimistic ratios. The attainment construction in Section~2 and the
+survivor-scale conclusions have written proofs, as do
+Corollaries~2--4. The accompanying program enumerates
+small examples of the constructions and checks balanced profiles on
+paths and cycles.
+
+\begin{thebibliography}{9}
+\bibitem{kmv} D.~Knop, N.~Melissinos and M.~Vasilakis,
+\emph{Parameterized Critical Node Cut Revisited},
+\href{https://arxiv.org/abs/2506.23363v2}{arXiv:2506.23363v2}.
+\bibitem{u} O.~U\u{g}urlu, \emph{Objective Transfer in Single-Node Network Criticality:
+Optimal Constants and Exact Separation Thresholds},
+\href{https://arxiv.org/abs/2609.34394v1}{arXiv:2609.34394v1} (2026).
+\bibitem{v} M.~Ventresca, K.~R.~Harrison and B.~M.~Ombuki-Berman,
+\emph{The bi-objective critical node detection problem},
+European Journal of Operational Research 265 (2018), 895--908.
+\href{https://doi.org/10.1016/j.ejor.2017.08.053}{doi:10.1016/j.ejor.2017.08.053}.
+Page references follow the \href{https://hdl.handle.net/2263/68977}{author manuscript}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

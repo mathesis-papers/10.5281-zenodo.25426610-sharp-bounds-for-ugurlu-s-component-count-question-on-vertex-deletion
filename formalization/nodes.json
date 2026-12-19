@@ -1,0 +1,168 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:ugurlu-2026-fixed-budget-nc-transfers:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "caef4e441c62bd543a08029ec218c9421c764735",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/caef4e441c62bd543a08029ec218c9421c764735/D5/S3/Combinatorics/Graph/VertexDeletion/Classification.lean"
+      },
+      "lineage": "collected:ugurlu-2026-fixed-budget-nc-transfers:s1",
+      "macros": {
+        "\\LCC": "\\mathrm{LCC}",
+        "\\NC": "\\mathrm{NC}",
+        "\\PC": "\\mathrm{PC}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "ugurlu-2026-fixed-budget-nc-transfers",
+      "scope": "in_scope",
+      "statement": "Fix $b\\ge2$. Under either convention, with each ratio restricted to its\npositive-target domain, the following hold.\n\\begin{enumerate}\n\\item For every $\\varepsilon>0$ there is one tree with all three maxima\npositive on which all four optimistic ratios between $\\NC$ and\n$\\{\\PC,\\LCC\\}$ are below $\\varepsilon$.\n\\item For each integer $\\Delta\\ge3$, over connected graphs of maximum degree\nat most $\\Delta$, for $u\\in\\{\\PC,\\LCC\\}$,\n\\[\n  \\min_G\\tau^\\pm_{u\\to\\NC}=\\frac{1}{b(\\Delta-1)},\\qquad\n  \\inf_G\\tau^\\pm_{\\NC\\to u}=0 .\n\\]\nOne graph attains both minima for both tie rules. Subcubic trees suffice\nfor both zero infima.\n\\item Every connected graph of maximum degree at most two admits a common\noptimizer. All ordered optimistic ratios there equal one.\n\\end{enumerate}",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sharp bounds for Uğurlu’s component-count question on vertex deletion",
+      "toolchain": null,
+      "version": 2,
+      "work": "ugurlu-2026-fixed-budget-nc-transfers"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:ugurlu-2026-fixed-budget-nc-transfers:2:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "caef4e441c62bd543a08029ec218c9421c764735",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/caef4e441c62bd543a08029ec218c9421c764735/D5/S3/Combinatorics/Graph/VertexDeletion/Classification.lean"
+      },
+      "lineage": "collected:ugurlu-2026-fixed-budget-nc-transfers:s2",
+      "macros": {
+        "\\LCC": "\\mathrm{LCC}",
+        "\\NC": "\\mathrm{NC}",
+        "\\PC": "\\mathrm{PC}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "ugurlu-2026-fixed-budget-nc-transfers",
+      "scope": "in_scope",
+      "statement": "For fixed $b\\ge2$ and $\\Delta\\ge3$, the minimum of $q_C$ on connected\ngraphs of maximum degree at most $\\Delta$ is $1/[b(\\Delta-1)]$.\nOn trees $q_C\\ge1/2$, with infimum $1/2$ at $b=2$.\nAt maximum degree two $q_C=1$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sharp bounds for Uğurlu’s component-count question on vertex deletion",
+      "toolchain": null,
+      "version": 2,
+      "work": "ugurlu-2026-fixed-budget-nc-transfers"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:ugurlu-2026-fixed-budget-nc-transfers:2:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "caef4e441c62bd543a08029ec218c9421c764735",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/caef4e441c62bd543a08029ec218c9421c764735/D5/S3/Combinatorics/Graph/VertexDeletion/Classification.lean"
+      },
+      "lineage": "collected:ugurlu-2026-fixed-budget-nc-transfers:s3",
+      "macros": {
+        "\\LCC": "\\mathrm{LCC}",
+        "\\NC": "\\mathrm{NC}",
+        "\\PC": "\\mathrm{PC}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "ugurlu-2026-fixed-budget-nc-transfers",
+      "scope": "in_scope",
+      "statement": "On trees with $b/n\\to\\rho\\in(0,1)$ as $n\\to\\infty$, all four NC\ntransfers stay bounded away from zero under either convention, for\nevery tie. Both transfers between PC and LCC tend to one.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sharp bounds for Uğurlu’s component-count question on vertex deletion",
+      "toolchain": null,
+      "version": 2,
+      "work": "ugurlu-2026-fixed-budget-nc-transfers"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:ugurlu-2026-fixed-budget-nc-transfers:2:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "caef4e441c62bd543a08029ec218c9421c764735",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/caef4e441c62bd543a08029ec218c9421c764735/D5/S3/Combinatorics/Graph/VertexDeletion/Classification.lean"
+      },
+      "lineage": "collected:ugurlu-2026-fixed-budget-nc-transfers:s4",
+      "macros": {
+        "\\LCC": "\\mathrm{LCC}",
+        "\\NC": "\\mathrm{NC}",
+        "\\PC": "\\mathrm{PC}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "ugurlu-2026-fixed-budget-nc-transfers",
+      "scope": "in_scope",
+      "statement": "For real $p>1$ define $D_p=N^p-\\sum_i c_i^p$. Between $D_p$ and\nsurvivor LCC, either transfer retains at least $\\min(1,p-1)/p$ whenever\ndefined. On paths and cycles the balanced attack of Section~4 maximizes\nall these damages simultaneously.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sharp bounds for Uğurlu’s component-count question on vertex deletion",
+      "toolchain": null,
+      "version": 2,
+      "work": "ugurlu-2026-fixed-budget-nc-transfers"
+    }
+  ]
+}

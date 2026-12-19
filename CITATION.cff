@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Sharp bounds for Uğurlu’s component-count question on vertex deletion"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-19"
+version: "2"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/ugurlu-2026-fixed-budget-nc-transfers?version=2"
+license: "CC-BY-4.0"

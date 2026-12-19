@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 77612,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "8cbcd1166c3d5d476449abdd8803ed628f1c8a62a6c59545c878fcd9fae77b6d",
+      "sha256": "8cbcd1166c3d5d476449abdd8803ed628f1c8a62a6c59545c878fcd9fae77b6d"
+    },
+    "source": {
+      "bytes": 9318,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "74270f1b95e1ae3edb03b584f8a691ef767901a2722986d342caf9e9eb507314",
+      "sha256": "74270f1b95e1ae3edb03b584f8a691ef767901a2722986d342caf9e9eb507314"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We answer the component-count part of Uğurlu’s “main open question” (arXiv:2609.34394v1, §9, p. 17) by separating hubs from balanced cuts on trees and forcing a cut across parallel paths in graphs of bounded degree. For each fixed budget b≥2, all four transfers involving component count can vanish on the same trees. Yet a single attack on any tree can retain at least half of all three optimal damages, a sharp uniform guarantee. For maximum degree at most Δ≥3, the sharp simultaneous guarantee and both sharp transfers into component count equal 1/[b(Δ-1)]. Both reverse transfers can vanish even on subcubic trees.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "caef4e441c62bd543a08029ec218c9421c764735",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/caef4e441c62bd543a08029ec218c9421c764735/D5/S3/Combinatorics/Graph/VertexDeletion/Classification.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 77612,
+      "sha256": "8cbcd1166c3d5d476449abdd8803ed628f1c8a62a6c59545c878fcd9fae77b6d",
+      "url": "/api/v1/collected-papers/ugurlu-2026-fixed-budget-nc-transfers/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-19T18:49:47.177610910Z",
+    "record": "ugurlu-2026-fixed-budget-nc-transfers",
+    "repository_name": "10.5281-zenodo.25426610-sharp-bounds-for-ugurlu-s-component-count-question-on-vertex-deletion",
+    "source": {
+      "bytes": 9318,
+      "sha256": "74270f1b95e1ae3edb03b584f8a691ef767901a2722986d342caf9e9eb507314",
+      "url": "/api/v1/collected-papers/ugurlu-2026-fixed-budget-nc-transfers/files/source?version=2"
+    },
+    "title": "Sharp bounds for Uğurlu’s component-count question on vertex deletion",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-19T18:49:47.177610910Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "ugurlu-2026-fixed-budget-nc-transfers"
+  }
+}
